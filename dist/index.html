@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0C0E" />
     <title>Crosshair Overlay — прицелы по ссылке</title>
     <meta
       name="description"
@@ -44,6 +45,60 @@
       name="twitter:image"
       content="https://placehold.co/1200x630/1A1A1A/00FF7F/png?text=Crosshair+Overlay"
     />
+
+    <!--
+      Общий фон приложения: почти чёрный, с едва заметной сеткой и
+      зелёным ореолом у верхнего края — как в десктопном egui-окне.
+    -->
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+        background: #0b0c0e;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: #e6e8eb;
+        background-color: #0b0c0e;
+        background-image:
+          radial-gradient(
+            1100px 520px at 50% -14%,
+            rgba(0, 255, 127, 0.07),
+            transparent 70%
+          ),
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          34px 34px,
+          34px 34px;
+        background-attachment: fixed;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        min-height: 100vh;
+      }
+
+      ::selection {
+        background: rgba(0, 255, 127, 0.28);
+        color: #ffffff;
+      }
+
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: #3a3d43 transparent;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
